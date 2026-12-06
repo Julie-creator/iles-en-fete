@@ -1,6 +1,6 @@
 # Îles en Fête · site vitrine
 
-Traiteur de cuisine malgache et créole en Île-de-France.
+Traiteur de cuisine malgache et créole en Île-de-France. 
 
 ## Contenu
 - `index.html` : le site complet (une seule page, images intégrées)
