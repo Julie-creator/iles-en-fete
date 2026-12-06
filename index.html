@@ -400,8 +400,8 @@ body{margin:0;background:var(--bg);color:var(--beige);font:400 16.5px/1.65 var(-
       <div class="out">
         <label for="at" style="margin:0">Votre avis, prêt à publier</label>
         <textarea id="at" readonly></textarea>
-        <div class="acts"><button class="btn solid" type="button" id="ac">Copier mon avis</button><a class="btn" id="awa" href="https://wa.me/33612911901">Envoyer sur WhatsApp →</a><a class="btn" href="https://www.facebook.com/profile.php?id=100044949981993&amp;sk=reviews">Publier sur Facebook →</a><a class="btn" href="https://www.instagram.com/ilesenfetemalagasy">Partager sur Instagram →</a></div>
-        <small>WhatsApp : votre avis est envoyé directement à Nava. Facebook : collez votre avis sur la page Îles en Fête. Instagram : partagez une photo de votre repas en mentionnant @ilesenfetemalagasy. Merci pour votre soutien !</small>
+        <div class="acts"><button class="btn solid" type="button" id="ac">Copier mon avis</button><a class="btn" id="awa" href="https://wa.me/33612911901">Publier sur WhatsApp →</a><a class="btn" href="https://www.facebook.com/profile.php?id=100044949981993&amp;sk=reviews">Publier sur Facebook →</a><a class="btn" href="https://www.instagram.com/ilesenfetemalagasy">Publier sur Instagram →</a><button class="btn" type="button" id="ash">Autres réseaux →</button></div>
+        <small>WhatsApp : votre avis est envoyé directement à Nava. Facebook : collez-le sur la page Îles en Fête. Instagram : partagez une photo de votre repas en mentionnant @ilesenfetemalagasy. Autres réseaux : choisissez l'application de votre choix (TikTok, Snapchat, Messenger…). Merci pour votre soutien !</small>
       </div>
     </div>
   </div>
@@ -663,6 +663,9 @@ rlinks.forEach(a=>{const t=document.getElementById(a.dataset.s);if(t)io.observe(
  st.addEventListener('click',e=>{const b=e.target.closest('button');if(b){note=+b.dataset.n;ar()}});
  an.addEventListener('input',ar);am.addEventListener('input',ar);ar();
  const awa=document.getElementById('awa');const upw=()=>{awa.href='https://wa.me/33612911901?text='+encodeURIComponent('Bonjour Îles en Fête, voici mon avis :\n'+at.value)};an.addEventListener('input',upw);am.addEventListener('input',upw);st.addEventListener('click',upw);upw();
+ const ash=document.getElementById('ash');ash.addEventListener('click',async()=>{const txt='Mon avis sur Îles en Fête, traiteur malgache et créole :\n'+at.value+'\n#ilesenfete @ilesenfetemalagasy';
+  if(navigator.share){try{await navigator.share({title:'Mon avis sur Îles en Fête',text:txt,url:'https://www.iles-en-fete.net'});return}catch(e){if(e&&e.name==='AbortError')return}}
+  try{await navigator.clipboard.writeText(txt+'\nhttps://www.iles-en-fete.net');ash.textContent='Avis copié : collez-le dans votre réseau'}catch(e){at.select();ash.textContent='Avis sélectionné : copiez-le'}setTimeout(()=>ash.textContent='Autres réseaux →',3000)});
  const ac=document.getElementById('ac');ac.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(at.value);ac.textContent='Copié !'}catch(e){at.select();ac.textContent='Sélectionné, à copier'}setTimeout(()=>ac.textContent='Copier mon avis',2000)});}
 }
 </script>
